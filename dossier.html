@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Software Engineering Specification & Project Dossier - Grocery Store & Sales Management System</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+    background-color: #ffffff;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 8.5pt;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "GROCERY STORE & SALES MANAGEMENT SYSTEM — SRS & ARCHITECTURE DOSSIER";
+      font-size: 8.5pt;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      color: #64748b;
+    }
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    font-size: 9.3pt;
+    line-height: 1.55;
+    background-color: #ffffff;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Cover Page Styling */
+  .cover-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 10px 10px 10px;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+  }
+
+  .cover-title {
+    font-size: 26pt;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin: 0 0 14px 0;
+  }
+
+  .cover-subtitle {
+    font-size: 13pt;
+    color: #475569;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 35px;
+  }
+
+  .cover-divider {
+    height: 4px;
+    width: 90px;
+    background-color: #0284c7;
+    margin-bottom: 40px;
+  }
+
+  .cover-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+  }
+
+  .cover-grid td {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 9.5pt;
+  }
+
+  .cover-grid td strong {
+    color: #0f172a;
+    display: block;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    margin-bottom: 2px;
+  }
+
+  /* Section Styling */
+  h1.doc-chapter {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 6px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+    page-break-after: avoid;
+  }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 18px 0 8px 0;
+    padding-left: 8px;
+    border-left: 3.5px solid #0284c7;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 14px 0 5px 0;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 9px 0;
+    text-align: justify;
+  }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 8.5pt;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+
+  table.data-table th {
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 600;
+    border: 1px solid #0f172a;
+  }
+
+  table.data-table td {
+    padding: 6px 9px;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    vertical-align: top;
+  }
+
+  table.data-table tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  /* Callout Card */
+  .callout-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+  }
+
+  .callout-card strong {
+    color: #0f172a;
+  }
+
+  .warning-card {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #ef4444;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+  }
+
+  /* Code Blocks */
+  .code-block {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 7.8pt;
+    padding: 10px 12px;
+    border-radius: 5px;
+    margin: 8px 0 14px 0;
+    line-height: 1.38;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+
+  /* Flow Diagram Containers */
+  .diagram-box {
+    background-color: #f1f5f9;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 10px 0 14px 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 8pt;
+    line-height: 1.4;
+    color: #0f172a;
+    page-break-inside: avoid;
+  }
+
+  .kpi-row {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+  }
+
+  .kpi-cell {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: top;
+  }
+
+  .kpi-title {
+    font-size: 7.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  .kpi-val {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 2px 0;
+  }
+
+  .kpi-note {
+    font-size: 7.2pt;
+    color: #0284c7;
+  }
+
+  ul, ol {
+    margin: 4px 0 10px 18px;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 4px;
+    text-align: justify;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 7.5pt;
+    font-weight: bold;
+    background-color: #e0f2fe;
+    color: #0369a1;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: TITLE & COVER ==================== -->
+  <div class="cover-page">
+    <div>
+      <span class="cover-badge">Software Requirements & Engineering Dossier</span>
+      <h1 class="cover-title">GROCERY STORE AND SALES MANAGEMENT SYSTEM</h1>
+      <div class="cover-subtitle">
+        An Enterprise-Grade Desktop GUI Suite with Point-of-Sale (POS), Real-Time Inventory Control, ACID Relational Persistence, and Native Visual Business Intelligence.
+      </div>
+      <div class="cover-divider"></div>
+      
+      <p style="font-size: 10pt; color: #334155; line-height: 1.6;">
+        This document serves as the comprehensive architectural specification, database design manual, graphical user interface blueprint, data flow documentation, and 7-day technical sprint roadmap for academic submission and production execution.
+      </p>
+    </div>
+
+    <div>
+      <table class="cover-grid">
+        <tr>
+          <td style="width: 50%;">
+            <strong>Target Platform & Architecture</strong>
+            Standalone Offline Desktop GUI / MVC Pattern
+          </td>
+          <td style="width: 50%;">
+            <strong>Programming Language & Version</strong>
+            Python 3.10+ Native Engine
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>User Interface Framework</strong>
+            Tkinter & ttk Graphic Widgets
+          </td>
+          <td>
+            <strong>Data Visualization Engine</strong>
+            Matplotlib (Native Tkinter Canvas Embedding)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Database Storage Engine</strong>
+            SQLite3 (ACID Compliant Zero-Configuration)
+          </td>
+          <td>
+            <strong>Primary IDE & Environment</strong>
+            PyCharm Professional / Community Edition
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>System Operational Capability</strong>
+            100% Offline / Zero External Server Overhead
+          </td>
+          <td>
+            <strong>Project Scope</strong>
+            Complete Retail Automation & Analytics Suite
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: TABLE OF CONTENTS & CHAPTER 1 ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Table of Contents & Executive Summary</h1>
+
+  <h2>Dossier Table of Contents</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">Chapter</th>
+        <th style="width: 48%;">Title & Core Coverage</th>
+        <th style="width: 40%;">Key Technical Artifacts Included</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Chapter 1</strong></td>
+        <td>Executive Summary, Vision & Stakeholder Profile</td>
+        <td>Problem Matrix, System Goals, User Profiles</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 2</strong></td>
+        <td>System Architecture, Tech Stack & Hardware Specs</td>
+        <td>MVC Architecture, Library Inventory, Hardware Baselines</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 3</strong></td>
+        <td>Relational Database Design & Data Dictionary</td>
+        <td>ER Diagram Text, SQLite Schema, Constraints & Keys</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 4</strong></td>
+        <td>Module 1: Inventory & Stock Master System</td>
+        <td>CRUD Logic, Search Treeview, Low-Stock Radar</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 5</strong></td>
+        <td>Module 2: Point of Sale (POS) Billing Engine</td>
+        <td>Dynamic Cart, Tax Algorithms, Atomic Transactions</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 6</strong></td>
+        <td>Module 3: Visual Analytics & Business Intelligence</td>
+        <td>Matplotlib Tkinter Canvas, KPI Tiles, 3 Analytical Charts</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 7</strong></td>
+        <td>Module 4: Sales Audit Ledger & Invoicing Engine</td>
+        <td>Searchable Transaction History, Invoice Formatting</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 8</strong></td>
+        <td>Data Flow Diagrams & System Workflow Models</td>
+        <td>DFD Level 0, DFD Level 1, Transaction State Flow</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 9</strong></td>
+        <td>Step-by-Step 7-Day Implementation Sprint Roadmap</td>
+        <td>Day-by-Day Milestone Deliverables & Activity Matrix</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 10</strong></td>
+        <td>Source Code Blueprint (database.py & main.py Logic)</td>
+        <td>Complete Code Snippets, Event Bindings, Error Guards</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 11</strong></td>
+        <td>Testing Suite, Edge Cases & Verification Plan</td>
+        <td>Unit Test Matrix, Out-of-Stock Bounds, Input Sanitization</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 12</strong></td>
+        <td>Comprehensive Project Viva Defense & FAQ Bank</td>
+        <td>Technical Questions, Schema Rationale, Scalability Answers</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1. Executive Summary & Problem Context</h2>
+  <p>
+    Retail grocery outlets, traditional departmental stores, and neighborhood kirana businesses are the backbone of consumer retail. However, a significant majority of these operations still depend on manual physical ledgers, memory-based stock estimations, and uncalculated bill computations. This leads to critical operational bottlenecks:
+  </p>
+  <ul>
+    <li><strong>Human Computational Inaccuracies:</strong> Manual bill totals often lead to arithmetic mistakes, inaccurate tax calculations, and revenue loss.</li>
+    <li><strong>Untracked Inventory Leakage:</strong> Store proprietors lack real-time visibility into current stock quantities, resulting in missed stock-out replenishment and unnoticed inventory shrinkage.</li>
+    <li><strong>Absence of Data-Driven Decision Making:</strong> Store owners have no systematic mechanism to identify top-performing products, seasonal trends, or high-margin categories.</li>
+    <li><strong>Complexity of Enterprise POS Software:</strong> Existing commercial POS software requires heavy internet bandwidth, complex client-server database setups (e.g., Oracle or hosted MySQL servers), and expensive recurring subscription costs.</li>
+  </ul>
+
+  <div class="callout-card">
+    <strong>Project Mission:</strong> To engineer a standalone, zero-latency, 100% offline desktop application built in Python that delivers rapid customer POS checkout, automatic inventory synchronization, ACID database safety, and visual business charts without requiring internet or paid third-party infrastructure.
+  </div>
+
+  <!-- ==================== PAGE 3: CHAPTER 2 - ARCHITECTURE & TECH STACK ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 2: System Architecture & Technical Specifications</h1>
+
+  <h2>2.1 Model-View-Controller (MVC) Architectural Pattern</h2>
+  <p>
+    The application is structured using a decoupled Model-View-Controller architecture to separate graphical rendering from business calculation routines and persistent database access:
+  </p>
+
+  <div class="diagram-box">
++-------------------------------------------------------------------------+
+|                         VIEW (Tkinter Desktop GUI)                      |
+|  [Tab 1: Inventory]   [Tab 2: POS Billing]   [Tab 3: Analytics]   [Tab 4: Sales] |
++------------------------------------+------------------------------------+
+                                     | Event Triggers & User Inputs
+                                     v
++-------------------------------------------------------------------------+
+|                     CONTROLLER & COMPUTATIONAL ENGINE                    |
+|  - Cart Management Logic                 - Real-time Stock Deduction Engine|
+|  - Subtotal & GST Tax Computation        - Matplotlib Canvas Chart Aggregator|
++------------------------------------+------------------------------------+
+                                     | SQLite Queries (ACID Transactions)
+                                     v
++-------------------------------------------------------------------------+
+|                         MODEL (SQLite3 Relational DB)                    |
+|  Table: products             Table: sales             Table: sale_items  |
++-------------------------------------------------------------------------+
+  </div>
+
+  <h2>2.2 Comprehensive Software Stack Inventory</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Technology</th>
+        <th style="width: 20%;">Version / Package</th>
+        <th style="width: 58%;">Architectural Role & Functional Justification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Core Language</strong></td>
+        <td>Python 3.10 / 3.11+</td>
+        <td>Provides multi-platform compatibility, rich standard library support, and clean object-oriented modular structure.</td>
+      </tr>
+      <tr>
+        <td><strong>GUI Framework</strong></td>
+        <td><code>tkinter</code> & <code>tkinter.ttk</code></td>
+        <td>Standard built-in GUI toolkit requiring zero external pip installations; renders native desktop components (Treeviews, Notebooks, Modals).</td>
+      </tr>
+      <tr>
+        <td><strong>Embedded Database</strong></td>
+        <td><code>sqlite3</code></td>
+        <td>File-based ACID compliant database engine. Stores everything inside <code>grocery_store.db</code> without requiring a separate database server.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Visualization</strong></td>
+        <td><code>matplotlib</code></td>
+        <td>Renders vector-quality statistical graphs (Line charts, Bar charts, Pie charts) embedded inside Tkinter via <code>FigureCanvasTkAgg</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Packaging Tool</strong></td>
+        <td><code>pyinstaller</code></td>
+        <td>Compiles Python scripts and embedded assets into a single-click standalone Windows <code>.exe</code> executable for end-user deployment.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.3 Minimum System Hardware & Operating Environment</h2>
+  <ul>
+    <li><strong>Operating System:</strong> Windows 10/11, macOS Monterey+, or Ubuntu Linux 20.04 LTS+.</li>
+    <li><strong>Processor:</strong> Dual-core 1.8 GHz Intel/AMD or Apple Silicon M-series.</li>
+    <li><strong>System Memory (RAM):</strong> 2 GB minimum (Application uses &lt; 65 MB active memory).</li>
+    <li><strong>Storage Space:</strong> 150 MB free disk space (inclusive of Python runtime and local database).</li>
+    <li><strong>Display Resolution:</strong> 1280 &times; 720 minimum (Optimized for 1920 &times; 1080 Full HD).</li>
+  </ul>
+
+  <!-- ==================== PAGE 4: CHAPTER 3 - RELATIONAL DATABASE SCHEMA ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 3: Relational Database Design & Data Dictionary</h1>
+
+  <h2>3.1 Entity Relationship Description & Relational Integrity</h2>
+  <p>
+    The persistence layer is normalized into three core entities: <code>products</code>, <code>sales</code>, and <code>sale_items</code>. Foreign key constraints enforce relational integrity between parent invoices and child line items, while transaction rollbacks prevent data corruption.
+  </p>
+
+  <div class="diagram-box">
+  +--------------------+         1:N (One-to-Many)         +----------------------+
+  |       sales        |---------------------------------->|      sale_items      |
+  +--------------------+                                   +----------------------+
+  | PK  invoice_id     |                                   | PK  item_id          |
+  |     customer_name  |                                   | FK  invoice_id       |
+  |     customer_phone |                                   |     product_name     |
+  |     subtotal       |                                   |     quantity         |
+  |     tax            |         1:N (Conceptual)          |     price            |
+  |     grand_total    |-------------------+               |     total            |
+  |     sale_date      |                   |               +----------------------+
+  +--------------------+                   |                          |
+                                           v                          | References
+                                 +--------------------+               |
+                                 |      products      |<--------------+
+                                 +--------------------+
+                                 | PK  id             |
+                                 |     name           |
+                                 |     category       |
+                                 |     price          |
+                                 |     stock_qty      |
+                                 |     min_threshold  |
+                                 +--------------------+
+  </div>
+
+  <h2>3.2 Complete Database Data Dictionary</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 18%;">Table Name</th>
+        <th style="width: 20%;">Column Name</th>
+        <th style="width: 16%;">Data Type</th>
+        <th style="width: 16%;">Constraints</th>
+        <th style="width: 30%;">Functional Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="6"><strong>products</strong></td>
+        <td><code>id</code></td>
+        <td>INTEGER</td>
+        <td>PK, AUTOINCREMENT</td>
+        <td>Unique surrogate identifier for each grocery SKU.</td>
+      </tr>
+      <tr>
+        <td><code>name</code></td>
+        <td>TEXT</td>
+        <td>NOT NULL</td>
+        <td>Product trade name (e.g., "Amul Butter 500g").</td>
+      </tr>
+      <tr>
+        <td><code>category</code></td>
+        <td>TEXT</td>
+        <td>NOT NULL</td>
+        <td>Category (Dairy, Snacks, Staples, Beverages).</td>
+      </tr>
+      <tr>
+        <td><code>price</code></td>
+        <td>REAL</td>
+        <td>NOT NULL, &gt; 0</td>
+        <td>Unit selling price in Indian Rupees (INR).</td>
+      </tr>
+      <tr>
+        <td><code>stock_qty</code></td>
+        <td>INTEGER</td>
+        <td>NOT NULL, &ge; 0</td>
+        <td>Live units available on shop shelves/storage.</td>
+      </tr>
+      <tr>
+        <td><code>min_threshold</code></td>
+        <td>INTEGER</td>
+        <td>DEFAULT 5</td>
+        <td>Critical low-stock alert trigger level.</td>
+      </tr>
+      <tr>
+        <td rowspan="7"><strong>sales</strong></td>
+        <td><code>invoice_id</code></td>
+        <td>INTEGER</td>
+        <td>PK, AUTOINCREMENT</td>
+        <td>Unique serial invoice identifier.</td>
+      </tr>
+      <tr>
+        <td><code>customer_name</code></td>
+        <td>TEXT</td>
+        <td>DEFAULT 'Walk-in'</td>
+        <td>Name of the purchasing customer.</td>
+      </tr>
+      <tr>
+        <td><code>customer_phone</code></td>
+        <td>TEXT</td>
+        <td>NULLABLE</td>
+        <td>10-digit customer mobile contact.</td>
+      </tr>
+      <tr>
+        <td><code>subtotal</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Net sum of all line item values prior to tax.</td>
+      </tr>
+      <tr>
+        <td><code>tax</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Computed 5% GST surcharge.</td>
+      </tr>
+      <tr>
+        <td><code>grand_total</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Final billed payable amount (Subtotal + Tax).</td>
+      </tr>
+      <tr>
+        <td><code>sale_date</code></td>
+        <td>TIMESTAMP</td>
+        <td>DEFAULT CURRENT_TIME</td>
+        <td>ISO-8601 transaction date and time stamp.</td>
+      </tr>
+      <tr>
+        <td rowspan="6"><strong>sale_items</strong></td>
+        <td><code>item_id</code></td>
+        <td>INTEGER</td>
+        <td>PK, AUTOINCREMENT</td>
+        <td>Unique identifier for itemized receipt row.</td>
+      </tr>
+      <tr>
+        <td><code>invoice_id</code></td>
+        <td>INTEGER</td>
+        <td>FK &rarr; sales.invoice_id</td>
+        <td>Relational foreign key tying item to bill header.</td>
+      </tr>
+      <tr>
+        <td><code>product_name</code></td>
+        <td>TEXT</td>
+        <td>NOT NULL</td>
+        <td>Snapshot of product name at purchase moment.</td>
+      </tr>
+      <tr>
+        <td><code>quantity</code></td>
+        <td>INTEGER</td>
+        <td>NOT NULL, &gt; 0</td>
+        <td>Number of individual units purchased.</td>
+      </tr>
+      <tr>
+        <td><code>price</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Unit rate billed during transaction.</td>
+      </tr>
+      <tr>
+        <td><code>total</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Line item total (<code>quantity &times; price</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PAGE 5: CHAPTER 4 - MODULE 1 INVENTORY MANAGEMENT ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 4: Module 1 — Inventory & Stock Master System</h1>
+
+  <h2>4.1 Purpose & Functional Scope</h2>
+  <p>
+    The Inventory Management Tab acts as the central SKU repository. Store managers utilize this module to catalog grocery products, assign pricing, record batch replenishments, and inspect stock quantities in real time.
+  </p>
+
+  <h2>4.2 Feature Architecture</h2>
+  <ul>
+    <li><strong>Product Registration Form:</strong> Form fields with input validation to capture Product Name, Category dropdown, Unit Price (float), and Initial Stock Quantity (integer).</li>
+    <li><strong>Interactive Treeview Data Grid:</strong> Renders all registered SKUs in an organized multi-column table displaying Product ID, Name, Category, Unit Price (₹), and Stock Quantity.</li>
+    <li><strong>Instant Search & Dynamic Filter:</strong> Live text search filtering products by partial string match on Name or specific category dropdown selection.</li>
+    <li><strong>Inline SKU Update & Deletion:</strong> Clicking any record in the Treeview auto-fills the input form fields, allowing immediate price adjustments or restock updates via SQL <code>UPDATE</code>. Obsolete items can be safely removed via SQL <code>DELETE</code>.</li>
+    <li><strong>Visual Low-Stock Radar & Highlight Engine:</strong> The system inspects each SKU's <code>stock_qty</code> against its <code>min_threshold</code> (5 units). Items nearing stock-out are visually highlighted in amber/red with an alert flag.</li>
+  </ul>
+
+  <h2>4.3 User Interface Layout Wireframe</h2>
+  <div class="diagram-box">
++--------------------------------------------------------------------------------------------------+
+|  INVENTORY & STOCK CONTROL TAB                                                                   |
++---------------------------------------+----------------------------------------------------------+
+|  [PRODUCT ENTRY / EDIT FORM]          |  [LIVE INVENTORY DATA GRID - ttk.Treeview]               |
+|                                       |  Search: [ Enter Product Name... ] [ Filter Category v ] |
+|  Product Name:  [ Amul Butter 500g  ] |  +----+--------------------+----------+-------+--------+ |
+|  Category:      [ Dairy           v ] |  | ID | Product Name       | Category | Price | Stock  | |
+|  Unit Price (₹):[ 275.00            ] |  +----+--------------------+----------+-------+--------+ |
+|  Stock Quantity:[ 18                ] |  | 01 | Amul Milk 1L       | Dairy    | 66.00 | 25     | |
+|                                       |  | 02 | Tata Salt 1kg      | Staples  | 28.00 | 4 (!)  | |
+|  [ + Add New ]  [ Edit / Update ]     |  | 03 | Maggi 4-Pack       | Snacks   | 56.00 | 32     | |
+|  [ Delete Item] [ Clear Inputs  ]     |  | 04 | Coca Cola 750ml    | Beverage | 45.00 | 3 (!)  | |
+|                                       |  +----+--------------------+----------+-------+--------+ |
+|  Status: Ready | Total Products: 42   |  (!) Red Tag: Low Stock Warning (Qty <= 5 Units)         |
++---------------------------------------+----------------------------------------------------------+
+  </div>
+
+  <h2>4.4 Database CRUD Operations Mapping</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 20%;">Action</th>
+        <th style="width: 35%;">Trigger Mechanism</th>
+        <th style="width: 45%;">Underlying SQL Query Execution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Create (Add)</strong></td>
+        <td>Click "+ Add New" button</td>
+        <td><code>INSERT INTO products (name, category, price, stock_qty) VALUES (?, ?, ?, ?)</code></td>
+      </tr>
+      <tr>
+        <td><strong>Read (Fetch)</strong></td>
+        <td>Tab load / Search filter</td>
+        <td><code>SELECT * FROM products WHERE name LIKE ? AND category LIKE ?</code></td>
+      </tr>
+      <tr>
+        <td><strong>Update (Edit)</strong></td>
+        <td>Click "Edit / Update" button</td>
+        <td><code>UPDATE products SET name=?, category=?, price=?, stock_qty=? WHERE id=?</code></td>
+      </tr>
+      <tr>
+        <td><strong>Delete (Remove)</strong></td>
+        <td>Click "Delete Item" button</td>
+        <td><code>DELETE FROM products WHERE id=?</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PAGE 6: CHAPTER 5 - MODULE 2 POS BILLING ENGINE ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 5: Module 2 — Point of Sale (POS) Billing Engine</h1>
+
+  <h2>5.1 Purpose & Checkout Workflow</h2>
+  <p>
+    The POS Billing Module is engineered for high-speed counter operations. Cashiers select grocery items, specify quantities, review live subtotal computations, and execute transactions. Checkout commits the sales record and simultaneously deducts inventory balances in an atomic operation.
+  </p>
+
+  <h2>5.2 Billing Logic & Mathematical Formulations</h2>
+  <p>The calculation engine computes totals using standard decimal precision:</p>
+  <ul>
+    <li><strong>Line Item Total:</strong> <code>Item_Total = Unit_Price &times; Billed_Quantity</code></li>
+    <li><strong>Invoice Subtotal:</strong> <code>Subtotal = &Sigma;(Item_Total<sub>1</sub> + Item_Total<sub>2</sub> + ... + Item_Total<sub>n</sub>)</code></li>
+    <li><strong>GST / Tax Calculation (5%):</strong> <code>Tax_Amount = Subtotal &times; 0.05</code></li>
+    <li><strong>Final Grand Total:</strong> <code>Grand_Total = Subtotal + Tax_Amount</code></li>
+  </ul>
+
+  <h2>5.3 POS Screen Layout Blueprint</h2>
+  <div class="diagram-box">
++--------------------------------------------------------------------------------------------------+
+|  POINT OF SALE (POS) & BILLING CHECKOUT TAB                                                      |
++---------------------------------------+----------------------------------------------------------+
+|  [CUSTOMER & ITEM SELECTOR]           |  [CURRENT CUSTOMER CART - ttk.Treeview]                  |
+|  Customer Name:  [ Rahul Sharma     ] |  +----+--------------------+-----+-------+-------------+ |
+|  Customer Phone: [ 9876543210       ] |  | #  | Product Name       | Qty | Rate  | Total (₹)   | |
+|  -----------------------------------  |  +----+--------------------+-----+-------+-------------+ |
+|  Select Product: [ Maggi 4-Pack   v ] |  | 01 | Amul Milk 1L       | 2   | 66.00 | 132.00      | |
+|  Available Stock: 32 Units            |  | 02 | Maggi 4-Pack       | 3   | 56.00 | 168.00      | |
+|  Quantity to Buy:[ 3                ] |  +----+--------------------+-----+-------+-------------+ |
+|  Unit Price: ₹ 56.00                  |  Subtotal:   ₹ 300.00                                    |
+|  [ + Add to Cart ]  [ Remove Selected]|  Tax (5% GST): ₹ 15.00                                   |
+|  [ Clear Cart    ]                    |  GRAND TOTAL: ₹ 315.00                                   |
+|                                       +----------------------------------------------------------+
+|                                       |  [ >>> GENERATE BILL & PRINT INVOICE <<< ]               |
++---------------------------------------+----------------------------------------------------------+
+  </div>
+
+  <h2>5.4 Atomic Checkout & Stock Sync Algorithm</h2>
+  <p>
+    To guarantee zero stock discrepancies, checkout is encapsulated inside an ACID SQLite transaction:
+  </p>
+  <div class="code-block">
+def checkout_transaction(customer_name, customer_phone, cart_items, subtotal, tax, grand_total):
+    conn = sqlite3.connect("grocery_store.db")
+    cursor = conn.cursor()
+    try:
+        # Step 1: Insert Parent Invoice Record
+        cursor.execute("""
+            INSERT INTO sales (customer_name, customer_phone, subtotal, tax, grand_total)
+            VALUES (?, ?, ?, ?, ?)
+        """, (customer_name, customer_phone, subtotal, tax, grand_total))
+        invoice_id = cursor.lastrowid
+
+        # Step 2: Iterate Cart Items, Insert Children, and Decrement Stock
+        for item in cart_items:
+            # item = (prod_id, prod_name, qty, unit_price, line_total)
+            cursor.execute("""
+                INSERT INTO sale_items (invoice_id, product_name, quantity, price, total)
+                VALUES (?, ?, ?, ?, ?)
+            """, (invoice_id, item[1], item[2], item[3], item[4]))
+
+            # Atomic Stock Deduction
+            cursor.execute("""
+                UPDATE products SET stock_qty = stock_qty - ? WHERE id = ?
+            """, (item[2], item[0]))
+
+        conn.commit()  # All actions succeed together
+        return invoice_id
+    except Exception as e:
+        conn.rollback()  # Rollback changes if an error occurs
+        raise e
+    finally:
+        conn.close()
+  </div>
+
+  <!-- ==================== PAGE 7: CHAPTER 6 - MODULE 3 ANALYTICS DASHBOARD ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 6: Module 3 — Visual Analytics & Business Intelligence</h1>
+
+  <h2>6.1 Business Intelligence Objective</h2>
+  <p>
+    The Analytics Dashboard equips store proprietors with immediate visual insights regarding revenue, popular inventory, and category performance. The system extracts aggregated metrics via SQL and renders native interactive vector charts directly inside the desktop window using <code>matplotlib.backends.backend_tkagg.FigureCanvasTkAgg</code>.
+  </p>
+
+  <h2>6.2 Executive KPI Tiles (Top Overview)</h2>
+  <table class="kpi-row">
+    <tr>
+      <td style="width: 25%;" class="kpi-cell">
+        <div class="kpi-title">Today's Revenue</div>
+        <div class="kpi-val">&#8377; 14,850.00</div>
+        <div class="kpi-note">&uarr; Real-time Daily Gross</div>
+      </td>
+      <td style="width: 25%;" class="kpi-cell">
+        <div class="kpi-title">Monthly Turnover</div>
+        <div class="kpi-val">&#8377; 3,42,000.00</div>
+        <div class="kpi-note">Aggregated 30-Day Sum</div>
+      </td>
+      <td style="width: 25%;" class="kpi-cell">
+        <div class="kpi-title">Low Stock Alert</div>
+        <div class="kpi-val" style="color: #dc2626;">6 Products</div>
+        <div class="kpi-note">&le; 5 Units Remaining</div>
+      </td>
+      <td style="width: 25%;" class="kpi-cell">
+        <div class="kpi-title">Total Orders Billed</div>
+        <div class="kpi-val">128 Invoices</div>
+        <div class="kpi-note">Lifetime Store Sales</div>
+      </td>
+    </tr>
+  </table>
+
+  <h2>6.3 Embedded Graphical Charts Architecture</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Chart Module</th>
+        <th style="width: 20%;">Visual Plot Type</th>
+        <th style="width: 28%;">SQL Data Extraction Logic</th>
+        <th style="width: 28%;">Business Value for Shop Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sales Revenue Trends</strong></td>
+        <td>Line Chart with Fill Area</td>
+        <td><code>SELECT date(sale_date), SUM(grand_total) FROM sales GROUP BY date(sale_date) ORDER BY sale_date DESC LIMIT 7</code></td>
+        <td>Identifies high-traffic sales days (e.g., weekend spikes) to optimize staffing and procurement schedules.</td>
+      </tr>
+      <tr>
+        <td><strong>Top 5 Best-Selling Products</strong></td>
+        <td>Horizontal Bar Chart</td>
+        <td><code>SELECT product_name, SUM(quantity) FROM sale_items GROUP BY product_name ORDER BY SUM(quantity) DESC LIMIT 5</code></td>
+        <td>Highlights high-velocity products so the owner can maintain adequate buffer inventory with distributors.</td>
+      </tr>
+      <tr>
+        <td><strong>Category Revenue Share</strong></td>
+        <td>Donut / Pie Chart</td>
+        <td><code>SELECT p.category, SUM(si.total) FROM sale_items si JOIN products p ON si.product_name = p.name GROUP BY p.category</code></td>
+        <td>Reveals which product categories (e.g., Dairy vs. Staples) generate the largest share of revenue.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6.4 Matplotlib Integration Blueprint inside Tkinter</h2>
+  <div class="code-block">
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+
+def render_analytics_dashboard(parent_frame):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4), dpi=100)
+    fig.patch.set_facecolor('#f8fafc')
+
+    # Chart 1: 7-Day Revenue Trend (Line Chart)
+    days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    revenue = [11200, 13400, 10800, 14200, 16500, 22400, 19800]
+    ax1.plot(days, revenue, marker='o', color='#0284c7', linewidth=2)
+    ax1.set_title("7-Day Sales Trend (₹)", fontsize=10, fontweight='bold')
+    ax1.grid(True, linestyle='--', alpha=0.5)
+
+    # Chart 2: Top Selling Products (Bar Chart)
+    items = ['Amul Milk', 'Maggi 4P', 'Atta 5kg', 'Tata Salt', 'Good Day']
+    sales_qty = [85, 64, 42, 38, 30]
+    ax2.barh(items, sales_qty, color='#0f172a')
+    ax2.set_title("Top 5 Selling Items (Units)", fontsize=10, fontweight='bold')
+
+    canvas = FigureCanvasTkAgg(fig, master=parent_frame)
+    canvas.draw()
+    canvas.get_tk_widget().pack(fill="both", expand=True, padx=10, pady=10)
+  </div>
+
+  <!-- ==================== PAGE 8: CHAPTER 7 - MODULE 4 SALES AUDIT & INVOICING ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 7: Module 4 — Sales Audit Ledger & Invoicing Engine</h1>
+
+  <h2>7.1 Historical Sales Ledger & Audit Trail</h2>
+  <p>
+    Module 4 provides store management with a comprehensive audit trail of all historical transactions. The data grid displays unique invoice numbers, customer information, subtotal, tax breakdown, final grand total, and exact ISO timestamps.
+  </p>
+
+  <h2>7.2 Search, Filter & Inspection Capabilities</h2>
+  <ul>
+    <li><strong>Multi-Criteria Search Engine:</strong> Cashiers can search bills by Invoice ID, 10-digit customer phone number, or specific calendar date.</li>
+    <li><strong>Detailed Line-Item Modal:</strong> Double-clicking any invoice row opens a modal dialog listing every specific product, unit rate, and quantity billed on that ticket.</li>
+  </ul>
+
+  <h2>7.3 Printable / Formatted Text Receipt Blueprint</h2>
+  <p>Upon completing a sale, the system formats an ASCII receipt suitable for standard 80mm thermal receipt printers or display inside a pop-up window:</p>
+
+  <div class="diagram-box">
+================================================================
+                    APNA GROCERY SUPERMARKET
+             Main Market Road, City Center - 400001
+                    Phone: +91 98765-43210
+================================================================
+Invoice No : INV-2026-08142                Date : 2026-08-25
+Customer   : Rahul Sharma                  Time : 14:32:10
+Phone      : 9876543210                    Cashier: Admin
+----------------------------------------------------------------
+Item Name                Qty    Rate (₹)         Total (₹)
+----------------------------------------------------------------
+Amul Milk 1L              2      66.00            132.00
+Maggi 4-Pack              3      56.00            168.00
+Aashirvaad Atta 5kg       1     240.00            240.00
+----------------------------------------------------------------
+Subtotal                                        ₹ 540.00
+GST / Tax (5%)                                  ₹  27.00
+----------------------------------------------------------------
+GRAND TOTAL (Rounded)                           ₹ 567.00
+================================================================
+              THANK YOU FOR SHOPPING WITH US!
+                  PLEASE VISIT AGAIN
+================================================================
+  </div>
+
+  <!-- ==================== PAGE 9: CHAPTER 8 - DATA FLOW DIAGRAMS ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 8: Data Flow Diagrams & System Workflow Models</h1>
+
+  <h2>8.1 Context Diagram (DFD Level 0)</h2>
+  <p>
+    The Level 0 Data Flow Diagram depicts boundaries between external system entities (Cashier, Store Owner, Customer) and the centralized Grocery Management software process.
+  </p>
+  <div class="diagram-box">
+           +------------------+                    +------------------+
+           |     CASHIER      |                    |   STORE OWNER    |
+           +--------+---------+                    +--------+---------+
+                    |                                       |
+    Customer Info & | Generate Bill         Stock Add/Edit  | Request Sales
+    Product Request | & Print Invoice       & Set Threshold | Trends & Analytics
+                    v                                       v
+        +---------------------------------------------------------------+
+        |    PROCESS 0.0: GROCERY STORE & SALES MANAGEMENT SYSTEM       |
+        +-------------------------------+-------------------------------+
+                                        |
+                 Read / Write Products  | Read / Write Orders & Items
+                                        v
+                            +-----------------------+
+                            |  SQLite3 DATA STORE   |
+                            |   (grocery_store.db)  |
+                            +-----------------------+
+  </div>
+
+  <h2>8.2 Level 1 Data Flow Diagram (Detailed Functional Flow)</h2>
+  <div class="diagram-box">
+  [ Cashier ] ---> ( 1.0 Manage Products ) <---> [ D1: products Table ]
+                          |
+  [ Customer ] --> ( 2.0 POS Cart & Checkout ) <--> [ D1: products (Deduct Qty) ]
+                          |
+                          +-------------------------> [ D2: sales & sale_items ]
+                          |
+  [ Receipt ] <-----------+
+                          |
+  [ Store Owner ] > ( 3.0 Aggregate Analytics ) <--> [ D2: sales & sale_items ]
+                          |
+                          v
+               [ 4.0 Matplotlib Dashboard Charts ]
+  </div>
+
+  <!-- ==================== PAGE 10: CHAPTER 9 - 7-DAY SPRINT ROADMAP ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 9: Step-by-Step 7-Day Implementation Sprint Roadmap</h1>
+
+  <h2>9.1 Sprint Milestone & Deliverables Matrix</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 14%;">Timeline</th>
+        <th style="width: 26%;">Phase / Milestone</th>
+        <th style="width: 45%;">Engineering Deliverables & Activities</th>
+        <th style="width: 15%;">Sprint Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Day 1</strong></td>
+        <td>Database Architecture</td>
+        <td>Design normalized SQLite schema in <code>database.py</code>, table indices, and seed initial catalog.</td>
+        <td><span class="badge" style="background:#dcfce7; color:#166534;">&check; Done</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 2</strong></td>
+        <td>Backend CRUD Engine</td>
+        <td>Write parameter-safe functions for adding products, updating inventory, deleting SKUs, and fetching records.</td>
+        <td><span class="badge" style="background:#fef3c7; color:#92400e;">&rarr; In Progress</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 3</strong></td>
+        <td>Inventory UI (Tab 1)</td>
+        <td>Build Tkinter entry forms, action buttons (+Add, Edit, Delete), and live <code>ttk.Treeview</code> data grid.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 4</strong></td>
+        <td>POS Billing Engine (Tab 2)</td>
+        <td>Implement dynamic cart data structures, quantity validation guards, live subtotal math, and auto-stock updates.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 5</strong></td>
+        <td>Analytics & Matplotlib (Tab 3)</td>
+        <td>Embed Matplotlib <code>FigureCanvasTkAgg</code> inside Tkinter; build 7-day sales line chart, top-5 bar chart, and KPI tiles.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 6</strong></td>
+        <td>Sales Audit & Invoices (Tab 4)</td>
+        <td>Create searchable sales history ledger, invoice viewer modal, and ASCII receipt generator.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 7</strong></td>
+        <td>QA Testing & Packaging</td>
+        <td>Edge case testing (out-of-stock validation, negative inputs), UI polish, and compiling to standalone <code>.exe</code>.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PAGE 11: CHAPTER 10 & 11 - TESTING & CODE BLUEPRINT ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 10 & 11: Code Blueprint & Quality Verification Suite</h1>
+
+  <h2>10.1 Modular Project Directory Structure</h2>
+  <div class="diagram-box">
+GroceryManagementSystem/
+│
+├── database.py              # SQLite schema setup, connection handlers & sample seed data
+├── main.py                  # Main Tkinter application, tabbed interface & event logic
+├── grocery_store.db         # Persistent SQLite database file (Auto-created on launch)
+├── requirements.txt         # Package dependencies (matplotlib)
+└── README.md                # Project documentation and quick-start guide
+  </div>
+
+  <h2>11.1 Quality Assurance & Test Case Execution Matrix</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">Test ID</th>
+        <th style="width: 25%;">Test Scenario</th>
+        <th style="width: 33%;">Test Input & Action</th>
+        <th style="width: 30%;">Expected System Output</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>TC-01</strong></td>
+        <td>Product Insertion Validation</td>
+        <td>Leave Product Name blank and click "+ Add New"</td>
+        <td>Validation error popup: "Product name cannot be empty." Database write blocked.</td>
+      </tr>
+      <tr>
+        <td><strong>TC-02</strong></td>
+        <td>Out-of-Stock Billing Guard</td>
+        <td>Select item with Stock=3; input Cart Qty=5</td>
+        <td>Alert popup: "Insufficient stock! Only 3 units available." Cart addition denied.</td>
+      </tr>
+      <tr>
+        <td><strong>TC-03</strong></td>
+        <td>Atomic Stock Sync Verification</td>
+        <td>Generate Bill with 2 units of Amul Milk (Stock: 25)</td>
+        <td>Invoice created in <code>sales</code> table; product stock decrements to 23 immediately.</td>
+      </tr>
+      <tr>
+        <td><strong>TC-04</strong></td>
+        <td>Numeric Input Sanitization</td>
+        <td>Input alphanumeric string "abc" in Price field</td>
+        <td>Type error caught; displays "Please enter a valid numeric price."</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PAGE 12: CHAPTER 12 - VIVA DEFENSE & FAQ ==================== -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 12: Project Viva Defense & Technical FAQ Bank</h1>
+
+  <h2>12.1 Standard College Viva & Evaluation Questions</h2>
+
+  <div class="callout-card">
+    <strong>Q1: Why did you choose SQLite3 instead of MySQL or PostgreSQL for this desktop app?</strong><br>
+    <em>Answer:</em> SQLite is an embedded, zero-configuration database that writes directly to a single local file (<code>grocery_store.db</code>). For small-to-medium retail outlets, this eliminates the need to install external database servers, configure port forwarding, or manage server background processes. It operates 100% offline with full ACID compliance.
+  </div>
+
+  <div class="callout-card">
+    <strong>Q2: How is data consistency maintained if an error occurs during bill checkout?</strong><br>
+    <em>Answer:</em> We wrap sales record insertion, sale item insertion, and product stock updates inside a single database transaction block. If any step fails (e.g., unexpected process termination or database lock), Python triggers <code>conn.rollback()</code>, preventing partial stock deductions or orphaned invoice records.
+  </div>
+
+  <div class="callout-card">
+    <strong>Q3: How are visual analytics embedded inside Tkinter without opening external popup windows?</strong><br>
+    <em>Answer:</em> We use the <code>matplotlib.backends.backend_tkagg.FigureCanvasTkAgg</code> class. It connects the Matplotlib Figure object to a Tkinter Frame widget, allowing charts to be drawn and updated directly within the application's tabbed layout.
+  </div>
+
+  <div class="callout-card">
+    <strong>Q4: How does the system handle real-time low-stock alerts?</strong><br>
+    <em>Answer:</em> Each product has a <code>min_threshold</code> attribute (default: 5 units). During inventory loading, the GUI checks <code>stock_qty &le; min_threshold</code> and flags low-stock items with distinct visual indicators and tags.
+  </div>
+
+  <p style="text-align: center; margin-top: 25px; font-weight: 700; color: #0284c7;">
+    --- END OF SOFTWARE ENGINEERING SPECIFICATION DOSSIER ---
+  </p>
+
+</body>
+</html>
+"""
+
+html_path = "grocery_management_complete_dossier.html"
+pdf_path = "grocery_management_complete_dossier.pdf"
+
+with open(html_path, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+HTML(filename=html_path).write_pdf(pdf_path)
+print(f"12-Page Complete Dossier PDF generated successfully: {pdf_path}")
+
+Code output
+Traceback (most recent call last):
+  File "<xbox-string>", line 804
+    INSERT INTO sales (customer_name, customer_phone, subtotal, tax, grand_total)
+IndentationError: unexpected indent
+
+Python
+import os
+from weasyprint import HTML
+
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Software Engineering Specification & Project Dossier - Grocery Store & Sales Management System</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+    background-color: #ffffff;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 8.5pt;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "GROCERY STORE & SALES MANAGEMENT SYSTEM — SRS & ARCHITECTURE DOSSIER";
+      font-size: 8.5pt;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      color: #64748b;
+    }
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    font-size: 9.3pt;
+    line-height: 1.55;
+    background-color: #ffffff;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Cover Page Styling */
+  .cover-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 10px 10px 10px;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+  }
+
+  .cover-title {
+    font-size: 26pt;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin: 0 0 14px 0;
+  }
+
+  .cover-subtitle {
+    font-size: 13pt;
+    color: #475569;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 35px;
+  }
+
+  .cover-divider {
+    height: 4px;
+    width: 90px;
+    background-color: #0284c7;
+    margin-bottom: 40px;
+  }
+
+  .cover-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+  }
+
+  .cover-grid td {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 9.5pt;
+  }
+
+  .cover-grid td strong {
+    color: #0f172a;
+    display: block;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    margin-bottom: 2px;
+  }
+
+  /* Section Styling */
+  h1.doc-chapter {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 6px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+    page-break-after: avoid;
+  }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 18px 0 8px 0;
+    padding-left: 8px;
+    border-left: 3.5px solid #0284c7;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 14px 0 5px 0;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 9px 0;
+    text-align: justify;
+  }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 8.5pt;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+
+  table.data-table th {
+    background-color: #0f172a;
+    color: #f8fafc;
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 600;
+    border: 1px solid #0f172a;
+  }
+
+  table.data-table td {
+    padding: 6px 9px;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    vertical-align: top;
+  }
+
+  table.data-table tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  /* Callout Card */
+  .callout-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+  }
+
+  .callout-card strong {
+    color: #0f172a;
+  }
+
+  /* Code Blocks */
+  .code-block {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 7.8pt;
+    padding: 10px 12px;
+    border-radius: 5px;
+    margin: 8px 0 14px 0;
+    line-height: 1.38;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+
+  /* Flow Diagram Containers */
+  .diagram-box {
+    background-color: #f1f5f9;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 10px 0 14px 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 8pt;
+    line-height: 1.4;
+    color: #0f172a;
+    page-break-inside: avoid;
+  }
+
+  .kpi-row {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+  }
+
+  .kpi-cell {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: top;
+  }
+
+  .kpi-title {
+    font-size: 7.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  .kpi-val {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 2px 0;
+  }
+
+  .kpi-note {
+    font-size: 7.2pt;
+    color: #0284c7;
+  }
+
+  ul, ol {
+    margin: 4px 0 10px 18px;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 4px;
+    text-align: justify;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 7.5pt;
+    font-weight: bold;
+    background-color: #e0f2fe;
+    color: #0369a1;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: TITLE & COVER -->
+  <div class="cover-page">
+    <div>
+      <span class="cover-badge">Software Requirements & Engineering Dossier</span>
+      <h1 class="cover-title">GROCERY STORE AND SALES MANAGEMENT SYSTEM</h1>
+      <div class="cover-subtitle">
+        An Enterprise-Grade Desktop GUI Suite with Point-of-Sale (POS), Real-Time Inventory Control, ACID Relational Persistence, and Native Visual Business Intelligence.
+      </div>
+      <div class="cover-divider"></div>
+      
+      <p style="font-size: 10pt; color: #334155; line-height: 1.6;">
+        This document serves as the comprehensive architectural specification, database design manual, graphical user interface blueprint, data flow documentation, and 7-day technical sprint roadmap for academic submission and production execution.
+      </p>
+    </div>
+
+    <div>
+      <table class="cover-grid">
+        <tr>
+          <td style="width: 50%;">
+            <strong>Target Platform & Architecture</strong>
+            Standalone Offline Desktop GUI / MVC Pattern
+          </td>
+          <td style="width: 50%;">
+            <strong>Programming Language & Version</strong>
+            Python 3.10+ Native Engine
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>User Interface Framework</strong>
+            Tkinter & ttk Graphic Widgets
+          </td>
+          <td>
+            <strong>Data Visualization Engine</strong>
+            Matplotlib (Native Tkinter Canvas Embedding)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Database Storage Engine</strong>
+            SQLite3 (ACID Compliant Zero-Configuration)
+          </td>
+          <td>
+            <strong>Primary IDE & Environment</strong>
+            PyCharm Professional / Community Edition
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>System Operational Capability</strong>
+            100% Offline / Zero External Server Overhead
+          </td>
+          <td>
+            <strong>Project Scope</strong>
+            Complete Retail Automation & Analytics Suite
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAGE 2: TABLE OF CONTENTS & CHAPTER 1 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Table of Contents & Executive Summary</h1>
+
+  <h2>Dossier Table of Contents</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">Chapter</th>
+        <th style="width: 48%;">Title & Core Coverage</th>
+        <th style="width: 40%;">Key Technical Artifacts Included</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Chapter 1</strong></td>
+        <td>Executive Summary, Vision & Stakeholder Profile</td>
+        <td>Problem Matrix, System Goals, User Profiles</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 2</strong></td>
+        <td>System Architecture, Tech Stack & Hardware Specs</td>
+        <td>MVC Architecture, Library Inventory, Hardware Baselines</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 3</strong></td>
+        <td>Relational Database Design & Data Dictionary</td>
+        <td>ER Diagram Text, SQLite Schema, Constraints & Keys</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 4</strong></td>
+        <td>Module 1: Inventory & Stock Master System</td>
+        <td>CRUD Logic, Search Treeview, Low-Stock Radar</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 5</strong></td>
+        <td>Module 2: Point of Sale (POS) Billing Engine</td>
+        <td>Dynamic Cart, Tax Algorithms, Atomic Transactions</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 6</strong></td>
+        <td>Module 3: Visual Analytics & Business Intelligence</td>
+        <td>Matplotlib Tkinter Canvas, KPI Tiles, 3 Analytical Charts</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 7</strong></td>
+        <td>Module 4: Sales Audit Ledger & Invoicing Engine</td>
+        <td>Searchable Transaction History, Invoice Formatting</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 8</strong></td>
+        <td>Data Flow Diagrams & System Workflow Models</td>
+        <td>DFD Level 0, DFD Level 1, Transaction State Flow</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 9</strong></td>
+        <td>Step-by-Step 7-Day Implementation Sprint Roadmap</td>
+        <td>Day-by-Day Milestone Deliverables & Activity Matrix</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 10</strong></td>
+        <td>Source Code Blueprint (database.py & main.py Logic)</td>
+        <td>Complete Code Snippets, Event Bindings, Error Guards</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 11</strong></td>
+        <td>Testing Suite, Edge Cases & Verification Plan</td>
+        <td>Unit Test Matrix, Out-of-Stock Bounds, Input Sanitization</td>
+      </tr>
+      <tr>
+        <td><strong>Chapter 12</strong></td>
+        <td>Comprehensive Project Viva Defense & FAQ Bank</td>
+        <td>Technical Questions, Schema Rationale, Scalability Answers</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1. Executive Summary & Problem Context</h2>
+  <p>
+    Retail grocery outlets, traditional departmental stores, and neighborhood kirana businesses are the backbone of consumer retail. However, a significant majority of these operations still depend on manual physical ledgers, memory-based stock estimations, and uncalculated bill computations. This leads to critical operational bottlenecks:
+  </p>
+  <ul>
+    <li><strong>Human Computational Inaccuracies:</strong> Manual bill totals often lead to arithmetic mistakes, inaccurate tax calculations, and revenue loss.</li>
+    <li><strong>Untracked Inventory Leakage:</strong> Store proprietors lack real-time visibility into current stock quantities, resulting in missed stock-out replenishment and unnoticed inventory shrinkage.</li>
+    <li><strong>Absence of Data-Driven Decision Making:</strong> Store owners have no systematic mechanism to identify top-performing products, seasonal trends, or high-margin categories.</li>
+    <li><strong>Complexity of Enterprise POS Software:</strong> Existing commercial POS software requires heavy internet bandwidth, complex client-server database setups, and expensive recurring subscription costs.</li>
+  </ul>
+
+  <div class="callout-card">
+    <strong>Project Mission:</strong> To engineer a standalone, zero-latency, 100% offline desktop application built in Python that delivers rapid customer POS checkout, automatic inventory synchronization, ACID database safety, and visual business charts without requiring internet or paid third-party infrastructure.
+  </div>
+
+  <!-- PAGE 3: CHAPTER 2 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 2: System Architecture & Technical Specifications</h1>
+
+  <h2>2.1 Model-View-Controller (MVC) Architectural Pattern</h2>
+  <p>
+    The application is structured using a decoupled Model-View-Controller architecture to separate graphical rendering from business calculation routines and persistent database access:
+  </p>
+
+  <div class="diagram-box">
++-------------------------------------------------------------------------+
+|                         VIEW (Tkinter Desktop GUI)                      |
+|  [Tab 1: Inventory]   [Tab 2: POS Billing]   [Tab 3: Analytics]   [Tab 4: Sales] |
++------------------------------------+------------------------------------+
+                                     | Event Triggers & User Inputs
+                                     v
++-------------------------------------------------------------------------+
+|                     CONTROLLER & COMPUTATIONAL ENGINE                    |
+|  - Cart Management Logic                 - Real-time Stock Deduction Engine|
+|  - Subtotal & GST Tax Computation        - Matplotlib Canvas Chart Aggregator|
++------------------------------------+------------------------------------+
+                                     | SQLite Queries (ACID Transactions)
+                                     v
++-------------------------------------------------------------------------+
+|                         MODEL (SQLite3 Relational DB)                    |
+|  Table: products             Table: sales             Table: sale_items  |
++-------------------------------------------------------------------------+
+  </div>
+
+  <h2>2.2 Comprehensive Software Stack Inventory</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Technology</th>
+        <th style="width: 20%;">Version / Package</th>
+        <th style="width: 58%;">Architectural Role & Functional Justification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Core Language</strong></td>
+        <td>Python 3.10 / 3.11+</td>
+        <td>Provides multi-platform compatibility, rich standard library support, and clean object-oriented modular structure.</td>
+      </tr>
+      <tr>
+        <td><strong>GUI Framework</strong></td>
+        <td><code>tkinter</code> & <code>tkinter.ttk</code></td>
+        <td>Standard built-in GUI toolkit requiring zero external pip installations; renders native desktop components (Treeviews, Notebooks, Modals).</td>
+      </tr>
+      <tr>
+        <td><strong>Embedded Database</strong></td>
+        <td><code>sqlite3</code></td>
+        <td>File-based ACID compliant database engine. Stores everything inside <code>grocery_store.db</code> without requiring a separate database server.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Visualization</strong></td>
+        <td><code>matplotlib</code></td>
+        <td>Renders vector-quality statistical graphs (Line charts, Bar charts, Pie charts) embedded inside Tkinter via <code>FigureCanvasTkAgg</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Packaging Tool</strong></td>
+        <td><code>pyinstaller</code></td>
+        <td>Compiles Python scripts and embedded assets into a single-click standalone Windows <code>.exe</code> executable for end-user deployment.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.3 Minimum System Hardware & Operating Environment</h2>
+  <ul>
+    <li><strong>Operating System:</strong> Windows 10/11, macOS Monterey+, or Ubuntu Linux 20.04 LTS+.</li>
+    <li><strong>Processor:</strong> Dual-core 1.8 GHz Intel/AMD or Apple Silicon M-series.</li>
+    <li><strong>System Memory (RAM):</strong> 2 GB minimum (Application uses &lt; 65 MB active memory).</li>
+    <li><strong>Storage Space:</strong> 150 MB free disk space (inclusive of Python runtime and local database).</li>
+    <li><strong>Display Resolution:</strong> 1280 &times; 720 minimum (Optimized for 1920 &times; 1080 Full HD).</li>
+  </ul>
+
+  <!-- PAGE 4: CHAPTER 3 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 3: Relational Database Design & Data Dictionary</h1>
+
+  <h2>3.1 Entity Relationship Description & Relational Integrity</h2>
+  <p>
+    The persistence layer is normalized into three core entities: <code>products</code>, <code>sales</code>, and <code>sale_items</code>. Foreign key constraints enforce relational integrity between parent invoices and child line items, while transaction rollbacks prevent data corruption.
+  </p>
+
+  <div class="diagram-box">
+  +--------------------+         1:N (One-to-Many)         +----------------------+
+  |       sales        |---------------------------------->|      sale_items      |
+  +--------------------+                                   +----------------------+
+  | PK  invoice_id     |                                   | PK  item_id          |
+  |     customer_name  |                                   | FK  invoice_id       |
+  |     customer_phone |                                   |     product_name     |
+  |     subtotal       |                                   |     quantity         |
+  |     tax            |         1:N (Conceptual)          |     price            |
+  |     grand_total    |-------------------+               |     total            |
+  |     sale_date      |                   |               +----------------------+
+  +--------------------+                   |                          |
+                                           v                          | References
+                                 +--------------------+               |
+                                 |      products      |<--------------+
+                                 +--------------------+
+                                 | PK  id             |
+                                 |     name           |
+                                 |     category       |
+                                 |     price          |
+                                 |     stock_qty      |
+                                 |     min_threshold  |
+                                 +--------------------+
+  </div>
+
+  <h2>3.2 Complete Database Data Dictionary</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 18%;">Table Name</th>
+        <th style="width: 20%;">Column Name</th>
+        <th style="width: 16%;">Data Type</th>
+        <th style="width: 16%;">Constraints</th>
+        <th style="width: 30%;">Functional Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="6"><strong>products</strong></td>
+        <td><code>id</code></td>
+        <td>INTEGER</td>
+        <td>PK, AUTOINCREMENT</td>
+        <td>Unique surrogate identifier for each grocery SKU.</td>
+      </tr>
+      <tr>
+        <td><code>name</code></td>
+        <td>TEXT</td>
+        <td>NOT NULL</td>
+        <td>Product trade name (e.g., "Amul Butter 500g").</td>
+      </tr>
+      <tr>
+        <td><code>category</code></td>
+        <td>TEXT</td>
+        <td>NOT NULL</td>
+        <td>Category (Dairy, Snacks, Staples, Beverages).</td>
+      </tr>
+      <tr>
+        <td><code>price</code></td>
+        <td>REAL</td>
+        <td>NOT NULL, &gt; 0</td>
+        <td>Unit selling price in Indian Rupees (INR).</td>
+      </tr>
+      <tr>
+        <td><code>stock_qty</code></td>
+        <td>INTEGER</td>
+        <td>NOT NULL, &ge; 0</td>
+        <td>Live units available on shop shelves/storage.</td>
+      </tr>
+      <tr>
+        <td><code>min_threshold</code></td>
+        <td>INTEGER</td>
+        <td>DEFAULT 5</td>
+        <td>Critical low-stock alert trigger level.</td>
+      </tr>
+      <tr>
+        <td rowspan="7"><strong>sales</strong></td>
+        <td><code>invoice_id</code></td>
+        <td>INTEGER</td>
+        <td>PK, AUTOINCREMENT</td>
+        <td>Unique serial invoice identifier.</td>
+      </tr>
+      <tr>
+        <td><code>customer_name</code></td>
+        <td>TEXT</td>
+        <td>DEFAULT 'Walk-in'</td>
+        <td>Name of the purchasing customer.</td>
+      </tr>
+      <tr>
+        <td><code>customer_phone</code></td>
+        <td>TEXT</td>
+        <td>NULLABLE</td>
+        <td>10-digit customer mobile contact.</td>
+      </tr>
+      <tr>
+        <td><code>subtotal</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Net sum of all line item values prior to tax.</td>
+      </tr>
+      <tr>
+        <td><code>tax</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Computed 5% GST surcharge.</td>
+      </tr>
+      <tr>
+        <td><code>grand_total</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Final billed payable amount (Subtotal + Tax).</td>
+      </tr>
+      <tr>
+        <td><code>sale_date</code></td>
+        <td>TIMESTAMP</td>
+        <td>DEFAULT CURRENT_TIME</td>
+        <td>ISO-8601 transaction date and time stamp.</td>
+      </tr>
+      <tr>
+        <td rowspan="6"><strong>sale_items</strong></td>
+        <td><code>item_id</code></td>
+        <td>INTEGER</td>
+        <td>PK, AUTOINCREMENT</td>
+        <td>Unique identifier for itemized receipt row.</td>
+      </tr>
+      <tr>
+        <td><code>invoice_id</code></td>
+        <td>INTEGER</td>
+        <td>FK &rarr; sales.invoice_id</td>
+        <td>Relational foreign key tying item to bill header.</td>
+      </tr>
+      <tr>
+        <td><code>product_name</code></td>
+        <td>TEXT</td>
+        <td>NOT NULL</td>
+        <td>Snapshot of product name at purchase moment.</td>
+      </tr>
+      <tr>
+        <td><code>quantity</code></td>
+        <td>INTEGER</td>
+        <td>NOT NULL, &gt; 0</td>
+        <td>Number of individual units purchased.</td>
+      </tr>
+      <tr>
+        <td><code>price</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Unit rate billed during transaction.</td>
+      </tr>
+      <tr>
+        <td><code>total</code></td>
+        <td>REAL</td>
+        <td>NOT NULL</td>
+        <td>Line item total (quantity &times; price).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 5: CHAPTER 4 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 4: Module 1 — Inventory & Stock Master System</h1>
+
+  <h2>4.1 Purpose & Functional Scope</h2>
+  <p>
+    The Inventory Management Tab acts as the central SKU repository. Store managers utilize this module to catalog grocery products, assign pricing, record batch replenishments, and inspect stock quantities in real time.
+  </p>
+
+  <h2>4.2 Feature Architecture</h2>
+  <ul>
+    <li><strong>Product Registration Form:</strong> Form fields with input validation to capture Product Name, Category dropdown, Unit Price (float), and Initial Stock Quantity (integer).</li>
+    <li><strong>Interactive Treeview Data Grid:</strong> Renders all registered SKUs in an organized multi-column table displaying Product ID, Name, Category, Unit Price (₹), and Stock Quantity.</li>
+    <li><strong>Instant Search & Dynamic Filter:</strong> Live text search filtering products by partial string match on Name or specific category dropdown selection.</li>
+    <li><strong>Inline SKU Update & Deletion:</strong> Clicking any record in the Treeview auto-fills the input form fields, allowing immediate price adjustments or restock updates via SQL <code>UPDATE</code>. Obsolete items can be safely removed via SQL <code>DELETE</code>.</li>
+    <li><strong>Visual Low-Stock Radar & Highlight Engine:</strong> The system inspects each SKU's <code>stock_qty</code> against its <code>min_threshold</code> (5 units). Items nearing stock-out are visually highlighted in amber/red with an alert flag.</li>
+  </ul>
+
+  <h2>4.3 User Interface Layout Wireframe</h2>
+  <div class="diagram-box">
++--------------------------------------------------------------------------------------------------+
+|  INVENTORY & STOCK CONTROL TAB                                                                   |
++---------------------------------------+----------------------------------------------------------+
+|  [PRODUCT ENTRY / EDIT FORM]          |  [LIVE INVENTORY DATA GRID - ttk.Treeview]               |
+|                                       |  Search: [ Enter Product Name... ] [ Filter Category v ] |
+|  Product Name:  [ Amul Butter 500g  ] |  +----+--------------------+----------+-------+--------+ |
+|  Category:      [ Dairy           v ] |  | ID | Product Name       | Category | Price | Stock  | |
+|  Unit Price (₹):[ 275.00            ] |  +----+--------------------+----------+-------+--------+ |
+|  Stock Quantity:[ 18                ] |  | 01 | Amul Milk 1L       | Dairy    | 66.00 | 25     | |
+|                                       |  | 02 | Tata Salt 1kg      | Staples  | 28.00 | 4 (!)  | |
+|  [ + Add New ]  [ Edit / Update ]     |  | 03 | Maggi 4-Pack       | Snacks   | 56.00 | 32     | |
+|  [ Delete Item] [ Clear Inputs  ]     |  | 04 | Coca Cola 750ml    | Beverage | 45.00 | 3 (!)  | |
+|                                       |  +----+--------------------+----------+-------+--------+ |
+|  Status: Ready | Total Products: 42   |  (!) Red Tag: Low Stock Warning (Qty <= 5 Units)         |
++---------------------------------------+----------------------------------------------------------+
+  </div>
+
+  <h2>4.4 Database CRUD Operations Mapping</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 20%;">Action</th>
+        <th style="width: 35%;">Trigger Mechanism</th>
+        <th style="width: 45%;">Underlying SQL Query Execution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Create (Add)</strong></td>
+        <td>Click "+ Add New" button</td>
+        <td><code>INSERT INTO products (name, category, price, stock_qty) VALUES (?, ?, ?, ?)</code></td>
+      </tr>
+      <tr>
+        <td><strong>Read (Fetch)</strong></td>
+        <td>Tab load / Search filter</td>
+        <td><code>SELECT * FROM products WHERE name LIKE ? AND category LIKE ?</code></td>
+      </tr>
+      <tr>
+        <td><strong>Update (Edit)</strong></td>
+        <td>Click "Edit / Update" button</td>
+        <td><code>UPDATE products SET name=?, category=?, price=?, stock_qty=? WHERE id=?</code></td>
+      </tr>
+      <tr>
+        <td><strong>Delete (Remove)</strong></td>
+        <td>Click "Delete Item" button</td>
+        <td><code>DELETE FROM products WHERE id=?</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 6: CHAPTER 5 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 5: Module 2 — Point of Sale (POS) Billing Engine</h1>
+
+  <h2>5.1 Purpose & Checkout Workflow</h2>
+  <p>
+    The POS Billing Module is engineered for high-speed counter operations. Cashiers select grocery items, specify quantities, review live subtotal computations, and execute transactions. Checkout commits the sales record and simultaneously deducts inventory balances in an atomic operation.
+  </p>
+
+  <h2>5.2 Billing Logic & Mathematical Formulations</h2>
+  <p>The calculation engine computes totals using standard decimal precision:</p>
+  <ul>
+    <li><strong>Line Item Total:</strong> <code>Item_Total = Unit_Price &times; Billed_Quantity</code></li>
+    <li><strong>Invoice Subtotal:</strong> <code>Subtotal = Sum(Item_Totals)</code></li>
+    <li><strong>GST / Tax Calculation (5%):</strong> <code>Tax_Amount = Subtotal &times; 0.05</code></li>
+    <li><strong>Final Grand Total:</strong> <code>Grand_Total = Subtotal + Tax_Amount</code></li>
+  </ul>
+
+  <h2>5.3 POS Screen Layout Blueprint</h2>
+  <div class="diagram-box">
++--------------------------------------------------------------------------------------------------+
+|  POINT OF SALE (POS) & BILLING CHECKOUT TAB                                                      |
++---------------------------------------+----------------------------------------------------------+
+|  [CUSTOMER & ITEM SELECTOR]           |  [CURRENT CUSTOMER CART - ttk.Treeview]                  |
+|  Customer Name:  [ Rahul Sharma     ] |  +----+--------------------+-----+-------+-------------+ |
+|  Customer Phone: [ 9876543210       ] |  | #  | Product Name       | Qty | Rate  | Total (₹)   | |
+|  -----------------------------------  |  +----+--------------------+-----+-------+-------------+ |
+|  Select Product: [ Maggi 4-Pack   v ] |  | 01 | Amul Milk 1L       | 2   | 66.00 | 132.00      | |
+|  Available Stock: 32 Units            |  | 02 | Maggi 4-Pack       | 3   | 56.00 | 168.00      | |
+|  Quantity to Buy:[ 3                ] |  +----+--------------------+-----+-------+-------------+ |
+|  Unit Price: ₹ 56.00                  |  Subtotal:   ₹ 300.00                                    |
+|  [ + Add to Cart ]  [ Remove Selected]|  Tax (5% GST): ₹ 15.00                                   |
+|  [ Clear Cart    ]                    |  GRAND TOTAL: ₹ 315.00                                   |
+|                                       +----------------------------------------------------------+
+|                                       |  [ >>> GENERATE BILL & PRINT INVOICE <<< ]               |
++---------------------------------------+----------------------------------------------------------+
+  </div>
+
+  <h2>5.4 Atomic Checkout & Stock Sync Algorithm</h2>
+  <p>
+    To guarantee zero stock discrepancies, checkout is encapsulated inside an ACID SQLite transaction:
+  </p>
+  <div class="code-block">
+def checkout_transaction(cust_name, cust_phone, cart_items, subtotal, tax, grand_total):
+    conn = sqlite3.connect("grocery_store.db")
+    cursor = conn.cursor()
+    try:
+        # Step 1: Insert Parent Invoice Record
+        cursor.execute(
+            "INSERT INTO sales (customer_name, customer_phone, subtotal, tax, grand_total) VALUES (?, ?, ?, ?, ?)",
+            (cust_name, cust_phone, subtotal, tax, grand_total)
+        )
+        invoice_id = cursor.lastrowid
+
+        # Step 2: Insert Line Items and Decrement Product Stock
+        for item in cart_items:
+            # item = (prod_id, prod_name, qty, unit_price, line_total)
+            cursor.execute(
+                "INSERT INTO sale_items (invoice_id, product_name, quantity, price, total) VALUES (?, ?, ?, ?, ?)",
+                (invoice_id, item[1], item[2], item[3], item[4])
+            )
+            cursor.execute(
+                "UPDATE products SET stock_qty = stock_qty - ? WHERE id = ?",
+                (item[2], item[0])
+            )
+
+        conn.commit()  # Unified Commit
+        return invoice_id
+    except Exception as e:
+        conn.rollback()  # Rollback on Failure
+        raise e
+    finally:
+        conn.close()
+  </div>
+
+  <!-- PAGE 7: CHAPTER 6 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 6: Module 3 — Visual Analytics & Business Intelligence</h1>
+
+  <h2>6.1 Business Intelligence Objective</h2>
+  <p>
+    The Analytics Dashboard equips store proprietors with immediate visual insights regarding revenue, popular inventory, and category performance. The system extracts aggregated metrics via SQL and renders native interactive vector charts directly inside the desktop window using <code>matplotlib.backends.backend_tkagg.FigureCanvasTkAgg</code>.
+  </p>
+
+  <h2>6.2 Executive KPI Tiles (Top Overview)</h2>
+  <table class="kpi-row">
+    <tr>
+      <td style="width: 25%;" class="kpi-cell">
+        <div class="kpi-title">Today's Revenue</div>
+        <div class="kpi-val">&#8377; 14,850.00</div>
+        <div class="kpi-note">&uarr; Real-time Daily Gross</div>
+      </td>
+      <td style="width: 25%;" class="kpi-cell">
+        <div class="kpi-title">Monthly Turnover</div>
+        <div class="kpi-val">&#8377; 3,42,000.00</div>
+        <div class="kpi-note">Aggregated 30-Day Sum</div>
+      </td>
+      <td style="width: 25%;" class="kpi-cell">
+        <div class="kpi-title">Low Stock Alert</div>
+        <div class="kpi-val" style="color: #dc2626;">6 Products</div>
+        <div class="kpi-note">&le; 5 Units Remaining</div>
+      </td>
+      <td style="width: 25%;" class="kpi-cell">
+        <div class="kpi-title">Total Orders Billed</div>
+        <div class="kpi-val">128 Invoices</div>
+        <div class="kpi-note">Lifetime Store Sales</div>
+      </td>
+    </tr>
+  </table>
+
+  <h2>6.3 Embedded Graphical Charts Architecture</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Chart Module</th>
+        <th style="width: 20%;">Visual Plot Type</th>
+        <th style="width: 28%;">SQL Data Extraction Logic</th>
+        <th style="width: 28%;">Business Value for Shop Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sales Revenue Trends</strong></td>
+        <td>Line Chart with Fill Area</td>
+        <td><code>SELECT date(sale_date), SUM(grand_total) FROM sales GROUP BY date(sale_date) ORDER BY sale_date DESC LIMIT 7</code></td>
+        <td>Identifies high-traffic sales days (e.g., weekend spikes) to optimize staffing and procurement schedules.</td>
+      </tr>
+      <tr>
+        <td><strong>Top 5 Best-Selling Products</strong></td>
+        <td>Horizontal Bar Chart</td>
+        <td><code>SELECT product_name, SUM(quantity) FROM sale_items GROUP BY product_name ORDER BY SUM(quantity) DESC LIMIT 5</code></td>
+        <td>Highlights high-velocity products so the owner can maintain adequate buffer inventory with distributors.</td>
+      </tr>
+      <tr>
+        <td><strong>Category Revenue Share</strong></td>
+        <td>Donut / Pie Chart</td>
+        <td><code>SELECT p.category, SUM(si.total) FROM sale_items si JOIN products p ON si.product_name = p.name GROUP BY p.category</code></td>
+        <td>Reveals which product categories (e.g., Dairy vs. Staples) generate the largest share of revenue.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6.4 Matplotlib Integration Blueprint inside Tkinter</h2>
+  <div class="code-block">
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+
+def render_analytics_dashboard(parent_frame):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4), dpi=100)
+    fig.patch.set_facecolor('#f8fafc')
+
+    # Chart 1: 7-Day Revenue Trend (Line Chart)
+    days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    revenue = [11200, 13400, 10800, 14200, 16500, 22400, 19800]
+    ax1.plot(days, revenue, marker='o', color='#0284c7', linewidth=2)
+    ax1.set_title("7-Day Sales Trend (Rs)", fontsize=10, fontweight='bold')
+    ax1.grid(True, linestyle='--', alpha=0.5)
+
+    # Chart 2: Top Selling Products (Bar Chart)
+    items = ['Amul Milk', 'Maggi 4P', 'Atta 5kg', 'Tata Salt', 'Good Day']
+    sales_qty = [85, 64, 42, 38, 30]
+    ax2.barh(items, sales_qty, color='#0f172a')
+    ax2.set_title("Top 5 Selling Items (Units)", fontsize=10, fontweight='bold')
+
+    canvas = FigureCanvasTkAgg(fig, master=parent_frame)
+    canvas.draw()
+    canvas.get_tk_widget().pack(fill="both", expand=True, padx=10, pady=10)
+  </div>
+
+  <!-- PAGE 8: CHAPTER 7 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 7: Module 4 — Sales Audit Ledger & Invoicing Engine</h1>
+
+  <h2>7.1 Historical Sales Ledger & Audit Trail</h2>
+  <p>
+    Module 4 provides store management with a comprehensive audit trail of all historical transactions. The data grid displays unique invoice numbers, customer information, subtotal, tax breakdown, final grand total, and exact ISO timestamps.
+  </p>
+
+  <h2>7.2 Search, Filter & Inspection Capabilities</h2>
+  <ul>
+    <li><strong>Multi-Criteria Search Engine:</strong> Cashiers can search bills by Invoice ID, 10-digit customer phone number, or specific calendar date.</li>
+    <li><strong>Detailed Line-Item Modal:</strong> Double-clicking any invoice row opens a modal dialog listing every specific product, unit rate, and quantity billed on that ticket.</li>
+  </ul>
+
+  <h2>7.3 Printable / Formatted Text Receipt Blueprint</h2>
+  <p>Upon completing a sale, the system formats an ASCII receipt suitable for standard 80mm thermal receipt printers or display inside a pop-up window:</p>
+
+  <div class="diagram-box">
+================================================================
+                    APNA GROCERY SUPERMARKET
+             Main Market Road, City Center - 400001
+                    Phone: +91 98765-43210
+================================================================
+Invoice No : INV-2026-08142                Date : 2026-08-25
+Customer   : Rahul Sharma                  Time : 14:32:10
+Phone      : 9876543210                    Cashier: Admin
+----------------------------------------------------------------
+Item Name                Qty    Rate (Rs)        Total (Rs)
+----------------------------------------------------------------
+Amul Milk 1L              2      66.00            132.00
+Maggi 4-Pack              3      56.00            168.00
+Aashirvaad Atta 5kg       1     240.00            240.00
+----------------------------------------------------------------
+Subtotal                                        Rs. 540.00
+GST / Tax (5%)                                  Rs.  27.00
+----------------------------------------------------------------
+GRAND TOTAL (Rounded)                           Rs. 567.00
+================================================================
+              THANK YOU FOR SHOPPING WITH US!
+                  PLEASE VISIT AGAIN
+================================================================
+  </div>
+
+  <!-- PAGE 9: CHAPTER 8 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 8: Data Flow Diagrams & System Workflow Models</h1>
+
+  <h2>8.1 Context Diagram (DFD Level 0)</h2>
+  <p>
+    The Level 0 Data Flow Diagram depicts boundaries between external system entities (Cashier, Store Owner, Customer) and the centralized Grocery Management software process.
+  </p>
+  <div class="diagram-box">
+           +------------------+                    +------------------+
+           |     CASHIER      |                    |   STORE OWNER    |
+           +--------+---------+                    +--------+---------+
+                    |                                       |
+    Customer Info & | Generate Bill         Stock Add/Edit  | Request Sales
+    Product Request | & Print Invoice       & Set Threshold | Trends & Analytics
+                    v                                       v
+        +---------------------------------------------------------------+
+        |    PROCESS 0.0: GROCERY STORE & SALES MANAGEMENT SYSTEM       |
+        +-------------------------------+-------------------------------+
+                                        |
+                 Read / Write Products  | Read / Write Orders & Items
+                                        v
+                            +-----------------------+
+                            |  SQLite3 DATA STORE   |
+                            |   (grocery_store.db)  |
+                            +-----------------------+
+  </div>
+
+  <h2>8.2 Level 1 Data Flow Diagram (Detailed Functional Flow)</h2>
+  <div class="diagram-box">
+  [ Cashier ] ---> ( 1.0 Manage Products ) <---> [ D1: products Table ]
+                          |
+  [ Customer ] --> ( 2.0 POS Cart & Checkout ) <--> [ D1: products (Deduct Qty) ]
+                          |
+                          +-------------------------> [ D2: sales & sale_items ]
+                          |
+  [ Receipt ] <-----------+
+                          |
+  [ Store Owner ] > ( 3.0 Aggregate Analytics ) <--> [ D2: sales & sale_items ]
+                          |
+                          v
+               [ 4.0 Matplotlib Dashboard Charts ]
+  </div>
+
+  <!-- PAGE 10: CHAPTER 9 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 9: Step-by-Step 7-Day Implementation Sprint Roadmap</h1>
+
+  <h2>9.1 Sprint Milestone & Deliverables Matrix</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 14%;">Timeline</th>
+        <th style="width: 26%;">Phase / Milestone</th>
+        <th style="width: 45%;">Engineering Deliverables & Activities</th>
+        <th style="width: 15%;">Sprint Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Day 1</strong></td>
+        <td>Database Architecture</td>
+        <td>Design normalized SQLite schema in <code>database.py</code>, table indices, and seed initial catalog.</td>
+        <td><span class="badge" style="background:#dcfce7; color:#166534;">&check; Done</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 2</strong></td>
+        <td>Backend CRUD Engine</td>
+        <td>Write parameter-safe functions for adding products, updating inventory, deleting SKUs, and fetching records.</td>
+        <td><span class="badge" style="background:#fef3c7; color:#92400e;">&rarr; In Progress</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 3</strong></td>
+        <td>Inventory UI (Tab 1)</td>
+        <td>Build Tkinter entry forms, action buttons (+Add, Edit, Delete), and live <code>ttk.Treeview</code> data grid.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 4</strong></td>
+        <td>POS Billing Engine (Tab 2)</td>
+        <td>Implement dynamic cart data structures, quantity validation guards, live subtotal math, and auto-stock updates.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 5</strong></td>
+        <td>Analytics & Matplotlib (Tab 3)</td>
+        <td>Embed Matplotlib <code>FigureCanvasTkAgg</code> inside Tkinter; build 7-day sales line chart, top-5 bar chart, and KPI tiles.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 6</strong></td>
+        <td>Sales Audit & Invoices (Tab 4)</td>
+        <td>Create searchable sales history ledger, invoice viewer modal, and ASCII receipt generator.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+      <tr>
+        <td><strong>Day 7</strong></td>
+        <td>QA Testing & Packaging</td>
+        <td>Edge case testing (out-of-stock validation, negative inputs), UI polish, and compiling to standalone <code>.exe</code>.</td>
+        <td><span class="badge">Upcoming</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 11: CHAPTER 10 & 11 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 10 & 11: Code Blueprint & Quality Verification Suite</h1>
+
+  <h2>10.1 Modular Project Directory Structure</h2>
+  <div class="diagram-box">
+GroceryManagementSystem/
+│
+├── database.py              # SQLite schema setup, connection handlers & sample seed data
+├── main.py                  # Main Tkinter application, tabbed interface & event logic
+├── grocery_store.db         # Persistent SQLite database file (Auto-created on launch)
+├── requirements.txt         # Package dependencies (matplotlib)
+└── README.md                # Project documentation and quick-start guide
+  </div>
+
+  <h2>11.1 Quality Assurance & Test Case Execution Matrix</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">Test ID</th>
+        <th style="width: 25%;">Test Scenario</th>
+        <th style="width: 33%;">Test Input & Action</th>
+        <th style="width: 30%;">Expected System Output</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>TC-01</strong></td>
+        <td>Product Insertion Validation</td>
+        <td>Leave Product Name blank and click "+ Add New"</td>
+        <td>Validation error popup: "Product name cannot be empty." Database write blocked.</td>
+      </tr>
+      <tr>
+        <td><strong>TC-02</strong></td>
+        <td>Out-of-Stock Billing Guard</td>
+        <td>Select item with Stock=3; input Cart Qty=5</td>
+        <td>Alert popup: "Insufficient stock! Only 3 units available." Cart addition denied.</td>
+      </tr>
+      <tr>
+        <td><strong>TC-03</strong></td>
+        <td>Atomic Stock Sync Verification</td>
+        <td>Generate Bill with 2 units of Amul Milk (Stock: 25)</td>
+        <td>Invoice created in <code>sales</code> table; product stock decrements to 23 immediately.</td>
+      </tr>
+      <tr>
+        <td><strong>TC-04</strong></td>
+        <td>Numeric Input Sanitization</td>
+        <td>Input alphanumeric string "abc" in Price field</td>
+        <td>Type error caught; displays "Please enter a valid numeric price."</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 12: CHAPTER 12 -->
+  <div class="page-break"></div>
+  <h1 class="doc-chapter">Chapter 12: Project Viva Defense & Technical FAQ Bank</h1>
+
+  <h2>12.1 Standard College Viva & Evaluation Questions</h2>
+
+  <div class="callout-card">
+    <strong>Q1: Why did you choose SQLite3 instead of MySQL or PostgreSQL for this desktop app?</strong><br>
+    <em>Answer:</em> SQLite is an embedded, zero-configuration database that writes directly to a single local file (<code>grocery_store.db</code>). For small-to-medium retail outlets, this eliminates the need to install external database servers, configure port forwarding, or manage server background processes. It operates 100% offline with full ACID compliance.
+  </div>
+
+  <div class="callout-card">
+    <strong>Q2: How is data consistency maintained if an error occurs during bill checkout?</strong><br>
+    <em>Answer:</em> We wrap sales record insertion, sale item insertion, and product stock updates inside a single database transaction block. If any step fails (e.g., unexpected process termination or database lock), Python triggers <code>conn.rollback()</code>, preventing partial stock deductions or orphaned invoice records.
+  </div>
+
+  <div class="callout-card">
+    <strong>Q3: How are visual analytics embedded inside Tkinter without opening external popup windows?</strong><br>
+    <em>Answer:</em> We use the <code>matplotlib.backends.backend_tkagg.FigureCanvasTkAgg</code> class. It connects the Matplotlib Figure object to a Tkinter Frame widget, allowing charts to be drawn and updated directly within the application's tabbed layout.
+  </div>
+
+  <div class="callout-card">
+    <strong>Q4: How does the system handle real-time low-stock alerts?</strong><br>
+    <em>Answer:</em> Each product has a <code>min_threshold</code> attribute (default: 5 units). During inventory loading, the GUI checks <code>stock_qty &le; min_threshold</code> and flags low-stock items with distinct visual indicators and tags.
+  </div>
+
+  <p style="text-align: center; margin-top: 25px; font-weight: 700; color: #0284c7;">
+    --- END OF SOFTWARE ENGINEERING SPECIFICATION DOSSIER ---
+  </p>
+
+</body>
+</html>
